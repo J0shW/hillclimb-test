@@ -1,0 +1,30 @@
+{"id": "train-01", "split": "train", "emoji": "🦁👑", "answer": "The Lion King", "aliases": []}
+{"id": "train-02", "split": "train", "emoji": "🚢🧊💔", "answer": "Titanic", "aliases": []}
+{"id": "train-03", "split": "train", "emoji": "🦈🏖️🩸", "answer": "Jaws", "aliases": []}
+{"id": "train-04", "split": "train", "emoji": "👽📞🏠", "answer": "E.T. the Extra-Terrestrial", "aliases": ["E.T.", "ET"]}
+{"id": "train-05", "split": "train", "emoji": "🧙‍♂️💍🌋", "answer": "The Lord of the Rings: The Return of the King", "aliases": ["The Lord of the Rings", "Lord of the Rings", "The Lord of the Rings: The Fellowship of the Ring"]}
+{"id": "train-06", "split": "train", "emoji": "🦖🏝️🧬", "answer": "Jurassic Park", "aliases": []}
+{"id": "train-07", "split": "train", "emoji": "👻🚫", "answer": "Ghostbusters", "aliases": []}
+{"id": "train-08", "split": "train", "emoji": "🐠🔍", "answer": "Finding Nemo", "aliases": []}
+{"id": "train-09", "split": "train", "emoji": "⏰🚗⚡", "answer": "Back to the Future", "aliases": []}
+{"id": "train-10", "split": "train", "emoji": "🧊👸❄️⛄", "answer": "Frozen", "aliases": []}
+{"id": "train-11", "split": "train", "emoji": "🍫🏭🎟️", "answer": "Charlie and the Chocolate Factory", "aliases": ["Willy Wonka & the Chocolate Factory", "Willy Wonka and the Chocolate Factory"]}
+{"id": "train-12", "split": "train", "emoji": "🐀👨‍🍳🇫🇷", "answer": "Ratatouille", "aliases": []}
+{"id": "train-13", "split": "train", "emoji": "🎈🏠👴", "answer": "Up", "aliases": []}
+{"id": "train-14", "split": "train", "emoji": "🔴💊🔵🕶️", "answer": "The Matrix", "aliases": []}
+{"id": "train-15", "split": "train", "emoji": "👨‍🚀🌽🕳️⏳", "answer": "Interstellar", "aliases": []}
+{"id": "train-16", "split": "train", "emoji": "🥊🇺🇸🏃‍♂️🥩", "answer": "Rocky", "aliases": []}
+{"id": "train-17", "split": "train", "emoji": "🌪️👧🐕👠", "answer": "The Wizard of Oz", "aliases": []}
+{"id": "train-18", "split": "train", "emoji": "🧸🚀🤠", "answer": "Toy Story", "aliases": []}
+{"id": "train-19", "split": "train", "emoji": "💤🌀🏙️🔝", "answer": "Inception", "aliases": []}
+{"id": "train-20", "split": "train", "emoji": "🕶️👔👔👽", "answer": "Men in Black", "aliases": []}
+{"id": "test-01", "split": "test", "emoji": "🐼🥋", "answer": "Kung Fu Panda", "aliases": []}
+{"id": "test-02", "split": "test", "emoji": "🏴‍☠️⚓🌊💀", "answer": "Pirates of the Caribbean: The Curse of the Black Pearl", "aliases": ["Pirates of the Caribbean"]}
+{"id": "test-03", "split": "test", "emoji": "🦍🏙️✈️", "answer": "King Kong", "aliases": []}
+{"id": "test-04", "split": "test", "emoji": "👦🪄⚡👓", "answer": "Harry Potter and the Sorcerer's Stone", "aliases": ["Harry Potter", "Harry Potter and the Philosopher's Stone"]}
+{"id": "test-05", "split": "test", "emoji": "👨‍🚀🔴🥔", "answer": "The Martian", "aliases": []}
+{"id": "test-06", "split": "test", "emoji": "🦸‍♂️👨‍👩‍👧‍👦🔥", "answer": "The Incredibles", "aliases": []}
+{"id": "test-07", "split": "test", "emoji": "🏃‍♂️🍫📦🍤", "answer": "Forrest Gump", "aliases": []}
+{"id": "test-08", "split": "test", "emoji": "🧠😭😡😄", "answer": "Inside Out", "aliases": []}
+{"id": "test-09", "split": "test", "emoji": "🦢⚫", "answer": "Black Swan", "aliases": []}
+{"id": "test-10", "split": "test", "emoji": "⏳🔁🐿️☀️", "answer": "Groundhog Day", "aliases": []}
