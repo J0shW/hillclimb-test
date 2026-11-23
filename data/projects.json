@@ -1,0 +1,10 @@
+{
+  "ACME-API": "Acme Corp: API platform rebuild",
+  "BLUE-APP": "Bluebird Bank: mobile banking app",
+  "CONT-WEB": "Contoso: website redesign",
+  "NORTH-DATA": "Northwind: data warehouse & dashboards",
+  "INT-ADMIN": "Internal: email, Slack, timesheets, expenses, 1:1s",
+  "INT-MEET": "Internal: company all-hands, guild/chapter meetings",
+  "INT-SALES": "Internal: proposals, pitches, estimates for new work",
+  "INT-LEARN": "Internal: training, courses, self-directed learning"
+}

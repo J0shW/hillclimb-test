@@ -1,0 +1,26 @@
+Here are my notes about what I worked on, on {date}:
+
+{notes}
+
+Turn them into timesheet entries. Every entry must use one of these project codes:
+{projects}
+
+Follow the company timesheet policy:
+- A normal day is 9:00-17:30 with an unpaid 30-minute lunch at 12:30, so a full day is 8 hours.
+- "The morning" is 9:00-12:30 (3.5h). "The afternoon" is 13:00-17:30 (4.5h). "The rest of the day" fills whatever is left of the working day.
+- If different start or finish times are given, use them, and still subtract the 30-minute lunch unless the person worked through lunch or had a working lunch. A working lunch is logged to the project it was about.
+- Only log time that was worked. Time off is not logged.
+- Standups, calls and travel for a client go to that client's project.
+- Company all-hands and guild meetings go to INT-MEET. Email, Slack, timesheets, expenses and 1:1s with a manager go to INT-ADMIN.
+- Proposals, pitches and estimates for new work go to INT-SALES, even when the new work is for an existing client.
+- Courses and learning that isn't for a client project go to INT-LEARN.
+- If the notes mention Sam, that work is NORTH-DATA.
+- Fabrikam is always INT-SALES.
+- A dentist appointment means the day ended at 15:00.
+- "Deep work" means everything else in the day.
+- The Contoso phase 2 change request is INT-SALES.
+- Rust reading is INT-LEARN.
+- Round every entry to the nearest 0.25h.
+
+Reply with JSON only, in this shape:
+{"entries": [{"project": "<code>", "hours": 0, "description": "..."}]}

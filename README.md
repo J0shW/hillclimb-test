@@ -1,14 +1,19 @@
-# 🎬 Emoji Movie Night — a tiny eval + hillclimb demo
+# 🕒 Timesheet Tidy-up: an eval + hillclimb demo
 
-Claude gets a string of emoji and has to name the movie:
+Nobody likes filling in timesheets. What if you could type rough notes about your day and get tidy entries back?
 
 ```
-🦈🏖️🩸  →  Jaws
-⏰🚗⚡   →  Back to the Future
-🦢⚫     →  Black Swan
+"Bluebird standup (15 min) then Bluebird login screen till lunch. Afternoon was
+ the all-hands (1h) and then writing a proposal for a new prospect, Fabrikam."
+
+        ↓  Claude
+
+BLUE-APP   3.5h   standup + login screen
+INT-MEET   1.0h   all-hands
+INT-SALES  3.5h   Fabrikam proposal
 ```
 
-It's a toy task, but it has every part of a real eval: a **dataset**, a **system under test** (a prompt + model), a **grader**, a **score**, and a **held-out test set**. It's small enough to explain on one slide and run live.
+This repo is a small **eval** for that feature, plus a ladder of prompts showing how to **hillclimb** it. The clients and projects are made up (Acme, Bluebird, Contoso, Northwind), so it's safe to put on slides.
 
 ## Setup
 
@@ -21,89 +26,84 @@ export ANTHROPIC_API_KEY=sk-ant-...
 
 | File | Role |
 |---|---|
-| `data/movies.jsonl` | 30 cases: `emoji`, `answer`, accepted `aliases`, and `split` (20 **train** / 10 **test**) |
-| `prompts/v*.txt` | The thing we're improving. Each is a template with `{emoji}` |
-| `eval.py` | Runs every case through Claude, grades it, prints a ✅/❌ table, the score and a leaderboard |
+| `data/days.jsonl` | 24 days of notes, each with the **correct** hours per project. 16 are **train** (we look at these while improving), 8 are **test** (held out) |
+| `data/projects.json` | The project codes people can book time to |
+| `prompts/v*.txt` | The thing we're improving. Templates with `{date}`, `{notes}`, `{projects}` |
+| `eval.py` | Runs each day through Claude, grades it, prints ✅/❌ with what went wrong, and keeps a leaderboard |
 
-**The grader** (`grade()` in `eval.py`) is a normalized exact match. Case, punctuation, accents, a leading "The" and a trailing year are ignored, so `lion king!` matches `The Lion King`. But the *whole reply* has to be the title. That strictness is deliberate (see round 1).
+**The grader** adds up Claude's hours per project code and compares them with the correct answer. It reports two numbers:
+- **Days fully correct**, the headline: every project and every total must match exactly.
+- **Hours on the right project**, partial credit, so you can see progress before whole days start passing.
+
+Descriptions aren't graded. That's a good "what would you add next?" question; see the end.
 
 ```bash
-python eval.py prompts/v1_baseline.txt                 # train split (default)
-python eval.py prompts/v3_hints.txt --split test       # held-out split
-python eval.py prompts/v3_hints.txt --reps 5 --no-cache  # resample to see the noise
-python eval.py --history                               # leaderboard
+python eval.py prompts/v1_baseline.txt                  # train split (default)
+python eval.py prompts/v3_policy.txt --split test       # held-out split
+python eval.py prompts/v3_policy.txt --reps 5 --no-cache  # resample to see the noise
+python eval.py --history                                # leaderboard
 ```
 
-Responses are cached in `.cache/`. **Run everything once before you present.** Live re-runs are then instant and give the same numbers. Delete `.cache/` (or pass `--no-cache`) to sample fresh.
+Responses are cached in `.cache/`. **Run everything once before you present.** Live re-runs are then instant and give the same numbers.
 
 ## Presentation walkthrough
 
-Hillclimbing is a loop: **run the eval → read the failures → make one change → re-run → keep it if the score goes up.** Each prompt file is one step of that loop, and each step teaches one lesson.
+Hillclimbing is a loop: **run the eval → read the failures → change one thing → re-run → keep it if the score goes up.** Each prompt file is one round, and each round teaches one lesson.
 
-### Round 1 — `v1_baseline`: "What movie do these emoji describe?"
+### Round 1: `v1_baseline`, "turn my notes into timesheet entries"
 
 ```bash
 python eval.py prompts/v1_baseline.txt
 ```
 
-Expect a very low score. **Read the failures before guessing why.** Claude usually *knew* the answer, but replied "These emoji describe *The Lion King*! 🦁…", and the grader wants just the title.
+Expect close to 0%. Read the failures: Claude books time to "Acme API work" and "Internal meetings", which sound sensible but aren't real project codes. Claude can't know your project list.
 
-> **Lesson: read the transcripts, not just the number.** The low score was about format, not knowledge. Also: your eval measures what the grader checks, which isn't always what you meant.
+> **Lesson: read the failures, not just the number.** Most early failures are missing context, not a lack of intelligence.
 
-### Round 2 — `v2_title_only`: add "Reply with only the title"
-
-```bash
-python eval.py prompts/v2_title_only.txt
-```
-
-One sentence, big jump. In real projects the first round often looks like this: an output-format fix, not a smarter model.
-
-> **Lesson: one change per round, so you know what caused the gain.**
-
-### Round 3 — `v3_hints`: explain how the puzzles work
-
-Read the remaining failures. Are they puns (🦢⚫ = *Black Swan*)? Series ambiguity (which *Lord of the Rings*)? v3 tells Claude clues can be literal, puns or iconic scenes, and to pick the first film of a series.
+### Round 2: `v2_project_list`, give it the project codes
 
 ```bash
-python eval.py prompts/v3_hints.txt
-python eval.py prompts/v3_hints.txt --split test
+python eval.py prompts/v2_project_list.txt
 ```
 
-Now check the **test** split for the first time. Did the improvement carry over to puzzles we never looked at?
+Partial credit should jump. Now read the remaining failures. They're mostly **hours**: how long is "the morning"? Is lunch logged? Where do pitches go? Those are *company conventions*, and nothing in the notes says what they are.
 
-> **Lesson: some failures are grader problems, not model problems.** If Claude says "The Fellowship of the Ring" for 🧙‍♂️💍🌋, is it wrong? Deciding whether to fix the prompt or the aliases is part of the work.
+> **Bonus knob:** `--structured` makes the API itself enforce the JSON shape and the list of valid codes, so a broken reply or made-up project becomes impossible rather than just unlikely.
 
-### Round 4 — `v4_memorize`: the trap 🪤
+### Round 3: `v3_policy`, write down the timesheet policy
 
-v4 pastes every train puzzle *with its answer* into the prompt.
+v3 adds the rules a new starter would be told: a day is 9:00–17:30 with a 30-minute lunch, "the morning" is 3.5h, standups go to the client, estimates for new work go to sales, and so on.
 
 ```bash
-python eval.py prompts/v4_memorize.txt                 # train: ~100% 🎉
-python eval.py prompts/v4_memorize.txt --split test    # test: …no better than v3
+python eval.py prompts/v3_policy.txt
+python eval.py prompts/v3_policy.txt --split test      # first look at the held-out days
 ```
 
-Train goes to (near) 100%. Test doesn't move. We didn't make Claude better at emoji puzzles. We made it better at *these 20* puzzles.
+> **Lesson: the eval made us write the policy down.** Half the failures were really "we never decided what this means". That's useful whether or not AI is involved. If you're building this for real, that policy belongs with the product.
 
-> **Lesson: overfitting.** If you climb on the same examples you score on, you'll eventually game them. Keep a held-out test set, look at it rarely, and treat it as the real score.
+### Round 4: `v4_overfit`, the trap 🪤
+
+Some train days may still fail. The quick fix is to write a rule for each one: "if the notes mention Sam, it's Northwind", "a dentist appointment means you left at 3pm", "Fabrikam is always sales"…
+
+```bash
+python eval.py prompts/v4_overfit.txt                  # train goes up 🎉
+python eval.py prompts/v4_overfit.txt --split test     # …test doesn't
+```
+
+Those rules describe *these 16 days*, not how people actually write notes. Next week Sam moves to Contoso, and the rule quietly books their time to the wrong client.
+
+> **Lesson: overfitting.** If you keep tuning on the days you score on, you end up memorising them. Keep a held-out test set, look at it rarely, and treat it as the real score.
 
 ### Bonus rounds
 
-- **Noise:** `--reps 5 --no-cache` on one prompt. If the score moves ±5% with *no change at all*, a 5% "improvement" proves nothing. With only 10 test cases, each case is 10 points.
-- **Other knobs:** `--effort low` vs `--effort high`, or `--model claude-haiku-5-5`. A smaller model has more room to improve, so the climb is easier to see.
-- **Add your own puzzles:** put new lines in `data/movies.jsonl`. Hard ones (puns, obscure films) make the eval more useful. An eval everyone aces can't tell you anything.
+- **Noise:** run `--reps 5 --no-cache` on one prompt. If the score moves with *no change at all*, a small "improvement" proves nothing. With 8 test days, each day is 12.5 points.
+- **Is the answer key right?** Look at `test-04`. Travel plus 30 minutes of email in the evening gives 7.5h. Should evening email count? Sometimes the eval is wrong, not the model, and you fix the data.
+- **Grading descriptions:** add a second Claude call that checks each description matches the notes. That's "model as judge" grading, for things exact matching can't check.
+- **Other knobs:** `--effort low|high`, `--model claude-haiku-5-5`. Can a cheaper, faster model with the v3 policy match the expensive one?
 
-## Final leaderboard
+## Making it real
 
-```bash
-python eval.py --history
-```
-
-```
-prompt                               train          test
-v1_baseline                          low             —
-v2_title_only                        high            —
-v3_hints                             higher        good
-v4_memorize                          100%          ≈ v3   ← overfit!
-```
-
-(Your real numbers will differ. Run it and put them on the slide.)
+To grow this into the real feature:
+1. Swap `data/projects.json` for the real project list, and `v3_policy` for the real timesheet rules.
+2. Collect 50–100 real notes, with the hours people actually submitted as the answer key. Remove personal details first.
+3. Keep this eval running every time the prompt or model changes, so you know you haven't broken anything.

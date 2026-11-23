@@ -1,0 +1,9 @@
+Here are my notes about what I worked on, on {date}:
+
+{notes}
+
+Turn them into timesheet entries. Every entry must use one of these project codes:
+{projects}
+
+Reply with JSON only, in this shape:
+{"entries": [{"project": "<code>", "hours": 0, "description": "..."}]}

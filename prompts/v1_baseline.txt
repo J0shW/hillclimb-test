@@ -1,1 +1,6 @@
-What movie do these emoji describe? {emoji}
+Here are my notes about what I worked on, on {date}:
+
+{notes}
+
+Turn them into timesheet entries. Reply with JSON only, in this shape:
+{"entries": [{"project": "...", "hours": 0, "description": "..."}]}
