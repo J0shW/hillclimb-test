@@ -29,7 +29,7 @@ import anthropic
 
 ROOT = Path(__file__).parent
 DAYS = ROOT / "data" / "days.jsonl"
-PROJECTS = json.loads((ROOT / "data" / "projects.json").read_text())
+PROJECTS = json.loads((ROOT / "data" / "projects.json").read_text(encoding="utf-8"))
 CACHE = ROOT / ".cache"
 RUNS = ROOT / "runs"
 HISTORY = RUNS / "history.tsv"
@@ -131,7 +131,7 @@ def run_case(client, template, case, rep, args):
         [args.model, args.effort, args.structured, prompt, rep]).encode()).hexdigest()[:24]
     cached = CACHE / f"{key}.json"
     if not args.no_cache and cached.exists():
-        result = json.loads(cached.read_text())
+        result = json.loads(cached.read_text(encoding="utf-8"))
     else:
         try:
             result = ask_claude(client, prompt, args.model, args.effort, args.structured)
@@ -139,7 +139,7 @@ def run_case(client, template, case, rep, args):
             result = {"output": "", "model": args.model, "error": f"{type(e).__name__}: {e}"}
         if not result["error"]:
             CACHE.mkdir(exist_ok=True)
-            cached.write_text(json.dumps(result))
+            cached.write_text(json.dumps(result), encoding="utf-8")
     g = grade(result["output"], case["expected"])
     if result["error"]:
         g["diff"] = [f"API error: {result['error']}"]
@@ -153,7 +153,7 @@ def print_history():
         print("No runs yet.")
         return
     latest = {}
-    for line in HISTORY.read_text().splitlines()[1:]:
+    for line in HISTORY.read_text(encoding="utf-8").splitlines()[1:]:
         when, config, split, score, hours_ok, n = line.split("\t")
         latest[(config, split)] = f"{float(score):.0%} days · {float(hours_ok):.0%} hrs"
     print(f"\n{'config':<44}{'train':<24}{'test':<24}")
@@ -174,15 +174,18 @@ def main():
     ap.add_argument("--no-cache", action="store_true", help="ignore cached responses")
     ap.add_argument("--history", action="store_true", help="print the leaderboard and exit")
     args = ap.parse_args()
+    # The report uses emoji and "·"/"—"; Windows consoles and pipes default to cp1252.
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
 
     if args.history or not args.prompt:
         print_history()
         return
 
-    template = Path(args.prompt).read_text()
+    template = Path(args.prompt).read_text(encoding="utf-8")
     if "{notes}" not in template:
         sys.exit("Prompt template must contain {notes}")
-    cases = [json.loads(l) for l in DAYS.read_text().splitlines() if l.strip()]
+    cases = [json.loads(l) for l in DAYS.read_text(encoding="utf-8").splitlines() if l.strip()]
     cases = [c for c in cases if args.split == "all" or c["split"] == args.split]
 
     client = anthropic.Anthropic()
@@ -215,10 +218,11 @@ def main():
 
     RUNS.mkdir(exist_ok=True)
     slug = re.sub(r"[^\w.-]+", "_", config).strip("_")
-    (RUNS / f"{slug}__{args.split}.jsonl").write_text("".join(json.dumps(r) + "\n" for r in results))
+    (RUNS / f"{slug}__{args.split}.jsonl").write_text(
+        "".join(json.dumps(r) + "\n" for r in results), encoding="utf-8")
     if not HISTORY.exists():
-        HISTORY.write_text("when\tconfig\tsplit\tscore\thours_ok\tn\n")
-    with HISTORY.open("a") as f:
+        HISTORY.write_text("when\tconfig\tsplit\tscore\thours_ok\tn\n", encoding="utf-8")
+    with HISTORY.open("a", encoding="utf-8") as f:
         f.write(f"{datetime.now():%Y-%m-%d %H:%M}\t{config}\t{args.split}\t{score:.4f}\t{hours_ok:.4f}\t{len(results)}\n")
     print_history()
 
