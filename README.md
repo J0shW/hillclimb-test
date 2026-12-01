@@ -26,7 +26,7 @@ export ANTHROPIC_API_KEY=sk-ant-...
 
 | File | Role |
 |---|---|
-| `data/days.jsonl` | 24 days of notes, each with the **correct** hours per project. 16 are **train** (we look at these while improving), 8 are **test** (held out) |
+| `data/days.jsonl` | 28 days of notes, each with the **correct** hours per project. 20 are **train** (we look at these while improving), 8 are **test** (held out) |
 | `data/projects.json` | The project codes people can book time to |
 | `prompts/v*.txt` | The thing we're improving. Templates with `{date}`, `{notes}`, `{projects}` |
 | `eval.py` | Runs each day through Claude, grades it, prints ✅/❌ with what went wrong, and keeps a leaderboard |
@@ -90,7 +90,7 @@ python eval.py prompts/v4_overfit.txt                  # train goes up 🎉
 python eval.py prompts/v4_overfit.txt --split test     # …test doesn't
 ```
 
-Those rules describe *these 16 days*, not how people actually write notes. Next week Sam moves to Contoso, and the rule quietly books their time to the wrong client.
+Those rules describe *these 20 days*, not how people actually write notes. Next week Sam moves to Contoso, and the rule quietly books their time to the wrong client.
 
 > **Lesson: overfitting.** If you keep tuning on the days you score on, you end up memorising them. Keep a held-out test set, look at it rarely, and treat it as the real score.
 

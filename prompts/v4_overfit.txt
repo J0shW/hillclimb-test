@@ -20,6 +20,10 @@ Follow the company timesheet policy:
 - "Deep work" means everything else in the day.
 - The Contoso phase 2 change request is INT-SALES.
 - Rust reading is INT-LEARN.
+- Work with Priya is BLUE-APP.
+- The Henderson migration is NORTH-DATA.
+- "Stayed late" means the day ended at 19:30.
+- The weekly demo is 1h of INT-MEET.
 - Round every entry to the nearest 0.25h.
 
 Reply with JSON only, in this shape:

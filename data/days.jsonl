@@ -14,6 +14,10 @@
 {"id": "train-14", "split": "train", "date": "2026-11-18 (Wednesday)", "notes": "9-11 Bluebird sprint planning, 11-12:30 reading about Rust for fun, afternoon back on Bluebird.", "expected": {"BLUE-APP": 6.5, "INT-LEARN": 1.5}}
 {"id": "train-15", "split": "train", "date": "2026-11-18 (Wednesday)", "notes": "Pitch prep for the Fabrikam bid most of the day, about 6 hours. The rest was catching up on email.", "expected": {"INT-SALES": 6, "INT-ADMIN": 2}}
 {"id": "train-16", "split": "train", "date": "2026-11-18 (Wednesday)", "notes": "Left at 3pm for a dentist appointment. Acme API all day, including the Acme standup.", "expected": {"ACME-API": 5.5}}
+{"id": "train-17", "split": "train", "date": "2026-11-18 (Wednesday)", "notes": "Whole day on the hotfix with Priya.", "expected": {"BLUE-APP": 8}}
+{"id": "train-18", "split": "train", "date": "2026-11-18 (Wednesday)", "notes": "Morning on the Henderson migration, afternoon on Contoso.", "expected": {"NORTH-DATA": 3.5, "CONT-WEB": 4.5}}
+{"id": "train-19", "split": "train", "date": "2026-11-18 (Wednesday)", "notes": "Bluebird release day. Stayed late to get it out.", "expected": {"BLUE-APP": 10}}
+{"id": "train-20", "split": "train", "date": "2026-11-18 (Wednesday)", "notes": "Acme all day, apart from the weekly demo.", "expected": {"ACME-API": 7, "INT-MEET": 1}}
 {"id": "test-01", "split": "test", "date": "2026-11-18 (Wednesday)", "notes": "Contoso all morning, Northwind all afternoon.", "expected": {"CONT-WEB": 3.5, "NORTH-DATA": 4.5}}
 {"id": "test-02", "split": "test", "date": "2026-11-18 (Wednesday)", "notes": "Started 7:30, finished at 4. 1h company all-hands, the rest on Bluebird.", "expected": {"INT-MEET": 1, "BLUE-APP": 7}}
 {"id": "test-03", "split": "test", "date": "2026-11-18 (Wednesday)", "notes": "Working lunch with the Acme team. Otherwise 3h Acme, 2h writing a proposal for Tailspin, and the rest on Northwind.", "expected": {"ACME-API": 3.5, "INT-SALES": 2, "NORTH-DATA": 3}}
